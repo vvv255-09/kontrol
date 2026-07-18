@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Удаление заметки</h1>
+<div class="card">
+    <p>Точно удалить «<strong>{{ object.title }}</strong>»? Это действие нельзя отменить.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions">
+            <button type="submit" class="btn-danger">Да, удалить</button>
+            <a href="{% url 'note_detail' object.pk %}">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

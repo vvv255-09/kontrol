@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{% if object %}Редактировать заметку{% else %}Новая заметка{% endif %}</h1>
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button type="submit">Сохранить</button>
+            <a href="{% url 'note_list' %}">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

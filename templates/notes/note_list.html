@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Все заметки</h1>
+{% for note in notes %}
+    <div class="card {% if note.is_important %}important{% endif %}">
+        <a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a>
+        {% if note.is_important %}<span class="badge">Важная</span>{% endif %}
+        <div class="meta">{{ note.created_at|date:"d.m.Y H:i" }}</div>
+    </div>
+{% empty %}
+    <p class="empty">Заметок пока нет — создай первую!</p>
+{% endfor %}
+{% endblock %}

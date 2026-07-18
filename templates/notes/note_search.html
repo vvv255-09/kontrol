@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Поиск заметок</h1>
+<div class="card">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Найти</button>
+    </form>
+</div>
+
+{% if results is not None %}
+    <h2>Найдено: {{ results|length }}</h2>
+    {% for note in results %}
+        <div class="card {% if note.is_important %}important{% endif %}">
+            <a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a>
+            {% if note.is_important %}<span class="badge">Важная</span>{% endif %}
+        </div>
+    {% empty %}
+        <p class="empty">Ничего не найдено</p>
+    {% endfor %}
+{% endif %}
+{% endblock %}

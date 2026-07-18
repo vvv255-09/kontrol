@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{{ note.title }}
+    {% if note.is_important %}<span class="badge">Важная</span>{% endif %}
+</h1>
+<p class="meta">Создана: {{ note.created_at|date:"d.m.Y H:i" }}</p>
+
+<div class="note-text">{{ note.text }}</div>
+
+<div class="actions">
+    <a href="{% url 'note_update' note.pk %}">✏ Редактировать</a>
+    <a href="{% url 'note_delete' note.pk %}">🗑 Удалить</a>
+    <a href="{% url 'note_list' %}">← К списку</a>
+</div>
+{% endblock %}
